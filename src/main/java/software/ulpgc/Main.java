@@ -6,16 +6,17 @@ import software.ulpgc.application.port.in.SummarizeGenre;
 import software.ulpgc.application.port.out.VideoGameRepository;
 import software.ulpgc.application.usecase.SummarizeGenreUseCase;
 import software.ulpgc.domain.VideoGame;
-import software.ulpgc.infrastructure.adapter.out.memory.InMemoryVideoGameRepository;
+import software.ulpgc.infrastructure.adapter.out.SqliteVideoGameRepository;
 
 import java.util.Locale;
 
 public class Main {
 
+    private static final String DATABASE = "jdbc:sqlite:file:db/sqlite/videogames.db?mode=ro";
     private static final String GENRE = "RPG";
 
     static void main(String[] args) {
-        VideoGameRepository repository = new InMemoryVideoGameRepository();
+        VideoGameRepository repository = new SqliteVideoGameRepository(DATABASE);
         SummarizeGenre summarizeGenre = new SummarizeGenreUseCase(repository);
 
         try {
